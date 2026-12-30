@@ -8,7 +8,7 @@ export const mainNav: NavItem[] = [
   { label: 'Sản phẩm', href: '/san-pham' },
   { label: 'Bộ sưu tập', href: '/bo-suu-tap' },
   { label: 'Lookbook', href: '/lookbook' },
-  { label: 'Về GOLA', href: '/gioi-thieu' },
+  { label: 'Về GOLA', href: '/#ve-gola' },
   { label: 'Cửa hàng', href: '/cua-hang' },
 ]
 
@@ -28,7 +28,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: 'Bảng size', href: '/bang-size' },
       { label: 'Giỏ hàng', href: '/gio-hang' },
       { label: 'Lookbook', href: '/lookbook' },
-      { label: 'Về GOLA', href: '/gioi-thieu' },
+      { label: 'Về GOLA', href: '/#ve-gola' },
     ],
   },
 ]

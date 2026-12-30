@@ -49,7 +49,7 @@ Quy tắc phiếu: dev điền 3 ô vàng; khi chọn **"Xong - chờ sale gửi
 | Facebook Page | https://www.facebook.com/gola.designs/ |
 | Google Maps | https://www.google.com/maps/place/GOLA+Designs/@10.7900805,106.6754725,17z/data=!3m1!4b1!4m6!3m5!1s0x31752f5b51cfc4bb:0xa0925058db3c0386!8m2!3d10.7900752!4d106.6780474!16s%2Fg%2F11hgkrcv2g |
 | Toạ độ cửa hàng (ghim) | 10.7900752, 106.6780474 |
-| Kênh bán khác | Gian hàng Shopee *(phiếu không có link)* |
+| Kênh bán khác | Gian hàng Shopee *(phiếu không có link; không hiển thị trên website — xem nhật ký 2026-12-30)* |
 | Website hiện tại | *(không có)* |
 | Link Logo (Drive) | https://drive.google.com/drive/folders/17606d74p8u2XvJO9X0hqPoP-76nXEznZ |
 | Link ảnh / tư liệu (Drive) | https://drive.google.com/drive/folders/1P45sf8Y2LwCF-gCvgiJpOlg0XBcHnR6u |
@@ -108,11 +108,12 @@ Quy tắc: **nút và giá màu đen; hồng pastel chỉ làm nền; chữ hồ
 | Vùng | Style |
 |---|---|
 | Khung cửa hàng (header, catalogue, chi tiết, giỏ, thanh toán) | Minimalist Monochrome làm ấm bằng nền kem + khối hồng pastel |
-| `/lookbook`, `/bo-suu-tap/[slug]`, teaser lookbook trang chủ | Editorial Grid / Magazine (lưới bất đối xứng, ảnh lớn, chữ nhỏ, "Mua look này") — không dùng cho `/san-pham` |
+| `/lookbook` (đầu trang) | Editorial Runway: sân khấu look + sidebar Shop the look đồng bộ (F-07) |
+| `/lookbook` (thư viện), `/bo-suu-tap/[slug]`, teaser lookbook trang chủ | Editorial Grid / Magazine (lưới bất đối xứng, ảnh lớn, chữ nhỏ, "Mua look này") — không dùng cho `/san-pham` |
 | Hero trang chủ, tiêu đề BST | Exaggerated Minimalism (tên BST cỡ rất lớn + câu định vị) |
 | Chi tiết → giỏ → thanh toán, khối Set Tết | Conversion-Optimized: nút "Thêm vào giỏ" dính đáy trên mobile; **không** đếm ngược / "chỉ còn X" khi không có tồn kho thật |
 | Khối USP | Social Proof: 335K theo dõi, 4,6★ · 99 đánh giá, 4 ý khen trình bày như chủ đề (không trích dẫn có tên) |
-| 4 danh mục trang chủ | Bento Grid; kích thước ô lấy từ dữ liệu (`data/categories.ts`) |
+| 4 danh mục trang chủ | Carousel ghim theo cuộn (sticky scroll): cuộn trong section tự chuyển & active danh mục kế tiếp, đổi nội dung chữ tương ứng; thứ tự lấy từ dữ liệu (`data/categories.ts`); reduced motion → bỏ hiệu ứng chuyển |
 | Bộ lọc, chọn size, bảng size (drawer), giỏ, form, lightbox | Micro-interactions |
 | Toàn site | Accessible & Ethical: WCAG AA trên nền pastel, bàn phím, alt tiếng Việt, reduced motion; size hết hàng ghi bằng chữ ("Hết size M") |
 
@@ -137,11 +138,14 @@ Mã `F-xx` dùng để truy vết: commit, component, TODO nên ghi mã tương 
 ### F-01 · Catalogue sản phẩm + bộ lọc *(căn cứ: 3.7.1, 3.2)*
 - Trang danh sách sản phẩm dạng lưới ảnh lớn, ảnh chiếm phần chính (phong cách lookbook).
 - **Lọc theo danh mục**: Đầm & váy · Áo kiểu & set đồ · Áo dài cách tân · Set Tết.
-- **Lọc theo BST**: tối thiểu "Lady Grace – The Festival Season"; cấu trúc dữ liệu phải cho phép thêm BST mới (fanpage ra mẫu gần như mỗi ngày → dữ liệu phải dễ thêm).
+- **Lọc theo BST**: tối thiểu "Lady Grace – The Festival Season"; cấu trúc dữ liệu phải cho phép thêm BST mới (fanpage ra mẫu gần như mỗi ngày → dữ liệu phải dễ thêm). Lọc BST đi vào qua link (`/san-pham?bo-suu-tap=…`, từ trang BST), **không có nhóm chọn BST ở cột bộ lọc**; khi đang lọc theo BST thì hiện nhãn BST kèm nút bỏ lọc.
 - Bộ lọc phản ánh lên URL (query string) để chia sẻ link được.
 - Sắp xếp: mới nhất, giá tăng/giảm.
+- **Lọc theo size** (S · M · L · XL, chọn nhiều), **lọc theo màu** (ô màu, chọn nhiều) — lấy từ dữ liệu sản phẩm; mỗi lựa chọn kèm số mẫu phù hợp. Không lọc theo khoảng giá.
+- **Phân trang** 12 mẫu/trang, số trang trên URL; đổi bộ lọc thì về trang 1.
+- Bố cục: banner đầu trang (ảnh nền + tiêu đề + đường dẫn), cột bộ lọc bên trái (desktop) / drawer bộ lọc (mobile), thanh công cụ "N sản phẩm" + sắp xếp, lưới sản phẩm, phân trang. Không có nút yêu thích, nhãn "Bán chạy"/"Giảm giá" hay dải cam kết dịch vụ vì chưa có dữ liệu thật.
 - Trạng thái rỗng khi không có kết quả lọc.
-- **Trang chi tiết sản phẩm**: gallery ảnh, tên, giá, chọn size (và màu nếu có), số lượng, nút "Thêm vào giỏ", link mở bảng size (F-03), mô tả chất liệu, nút chat Messenger/Zalo hỏi về mẫu này.
+- **Trang chi tiết sản phẩm**: gallery ảnh, tên, giá, chọn size (và màu nếu có), số lượng, nút "Thêm vào giỏ", link mở bảng size (F-03), mô tả chất liệu, nút chat Messenger/Zalo hỏi về mẫu này. Nút **"Mua ngay"** = thêm vào giỏ rồi chuyển thẳng tới `/thanh-toan`. Bố cục: ảnh lớn bo góc có nút trước/sau + vạch chỉ báo, hàng thumbnail bên dưới; cột phải gồm tên, BST/danh mục, giá, màu, size, mô tả, số lượng + "Mua ngay"/"Thêm vào giỏ"; dưới ảnh là bảng thông số (danh mục, BST, chất liệu, size, màu), bên cạnh là khối hỏi mẫu qua Zalo/Messenger + giao hàng & đổi trả; cuối trang "Có thể nàng cũng thích" (thẻ ảnh bo góc + nút "+" thêm nhanh). Không có nút yêu thích.
 - Các mẫu có tên trong phiếu phải xuất hiện đúng tên và đúng nhóm: Mộc Chi (Đầm & váy, đầm lụa tay dài), Xuân Cát và Xuân Ý (Áo dài cách tân, lụa và tơ), Kiều Viên (Set Tết, gấm lụa họa tiết truyền thống).
 
 ### F-02 · Giỏ hàng & thanh toán online *(căn cứ: 3.7.2)*
@@ -164,8 +168,8 @@ Mã `F-xx` dùng để truy vết: commit, component, TODO nên ghi mã tương 
 
 ### F-05 · Bản đồ & thông tin cửa hàng *(căn cứ: 3.7.5, mục 2)*
 - Trang/section "Cửa hàng": địa chỉ, hotline (link `tel:0931620048`), nhúng Google Maps theo toạ độ ghim, nút "Chỉ đường" mở link Google Maps.
-- Giờ mở cửa: **phiếu không có** → để placeholder, không tự bịa giờ.
-- Footer luôn có: địa chỉ, hotline, Facebook, Instagram, Shopee (khi có link).
+- Giờ mở cửa: **9:00 – 22:00** (khách xác nhận 2026-12-30).
+- Footer luôn có: địa chỉ, hotline, giờ mở cửa, Facebook, Instagram. Không hiển thị gian hàng Shopee (ở trang Cửa hàng lẫn footer).
 
 ### F-06 · Form đăng ký nhận tin *(căn cứ: 3.7.6)*
 - Nhận email (và tuỳ chọn SĐT) để nhận tin BST mới và khuyến mãi.
@@ -174,8 +178,9 @@ Mã `F-xx` dùng để truy vết: commit, component, TODO nên ghi mã tương 
 
 ### F-07 · Lookbook / thư viện ảnh & video *(căn cứ: 3.7.7, 3.5)*
 - Trang Lookbook theo từng BST: lưới ảnh dạng editorial, lightbox xem ảnh lớn (có điều hướng trước/sau, đóng bằng Esc).
-- Hỗ trợ video (nhúng hoặc file), không tự phát có tiếng.
+- Hỗ trợ video (nhúng hoặc file), không tự phát có tiếng. Rê chuột vào video (thiết bị có chuột) phát **xem trước ~5 giây không tiếng** rồi dừng, trở lại ảnh bìa; không xem trước khi `prefers-reduced-motion` hoặc khi khách đã tự bấm phát video đó.
 - Ảnh trong lookbook có thể dẫn tới sản phẩm tương ứng ("Mua look này").
+- **Runway (đầu trang)**: bố cục 2 cột bất đối xứng (~70% sân khấu · ~30% sidebar "Shop the look"). Sân khấu hiện look đang xem nổi bật, các look kề bên mờ lùi phía sau; kéo/vuốt ngang (có con trỏ vòng tròn), nút trước/sau và phím ← → để chuyển look, quay vòng. Chỉ báo "LOOK nn" + "Shop the look" cập nhật theo look. Sidebar đồng bộ: món có trong look + vài mẫu **cùng bộ sưu tập** (ghi nhãn rõ, không coi là món trong look); mỗi thẻ có nút "+" thêm nhanh vào giỏ. Mobile/tablet: slider look ở trên, lưới 2 cột sản phẩm bên dưới. Bên dưới runway vẫn giữ thư viện ảnh editorial theo BST và video. Mỗi thư viện BST trên `/lookbook` hiện **5 look đầu**; nếu nhiều hơn có nút "Xem thêm" để mở hết (và "Thu gọn").
 
 ---
 
@@ -183,7 +188,7 @@ Mã `F-xx` dùng để truy vết: commit, component, TODO nên ghi mã tương 
 
 | Route | Trang | Nội dung chính | Căn cứ |
 |---|---|---|---|
-| `/` | Trang chủ | Hero BST "Lady Grace – The Festival Season"; câu định vị; danh mục nổi bật; sản phẩm mới; khối Set Tết/Áo dài; khối USP (tự thiết kế, chất vải, 335K theo dõi, 4,6★/99 đánh giá); teaser lookbook; đăng ký nhận tin; thông tin cửa hàng | 3.2–3.5 |
+| `/` | Trang chủ | Hero BST "Lady Grace – The Festival Season"; câu định vị; danh mục nổi bật; sản phẩm mới; section **Về GOLA** (`#ve-gola`: câu chuyện thương hiệu tự thiết kế, phong cách — thay cho trang `/gioi-thieu`); khối Set Tết/Áo dài; khối USP (tự thiết kế, chất vải, 335K theo dõi, 4,6★/99 đánh giá); teaser lookbook; đăng ký nhận tin; thông tin cửa hàng | 3.2–3.5 |
 | `/san-pham` | Catalogue | F-01 | 3.7.1 |
 | `/san-pham/[slug]` | Chi tiết sản phẩm | F-01, F-03, F-04 | 3.7.1 |
 | `/bo-suu-tap` | Danh sách BST | Lưới các BST đang có (đích của mục menu "Bộ sưu tập") | 3.2.5 |
@@ -193,7 +198,6 @@ Mã `F-xx` dùng để truy vết: commit, component, TODO nên ghi mã tương 
 | `/gio-hang` | Giỏ hàng | F-02 | 3.7.2 |
 | `/thanh-toan` | Thanh toán | F-02 | 3.7.2 |
 | `/cua-hang` | Cửa hàng / liên hệ | F-05 | 3.7.5 |
-| `/gioi-thieu` | Về GOLA | Câu chuyện thương hiệu tự thiết kế, phong cách | 3.4 |
 
 Header: logo · Sản phẩm (dropdown danh mục) · Bộ sưu tập · Lookbook · Cửa hàng · Giỏ hàng. Có menu mobile.
 
@@ -206,8 +210,8 @@ Những mục sau **không có trong phiếu**. Khi làm demo được dùng gi�
 | # | Thiếu | Cách xử lý trong demo |
 |---|---|---|
 | 1 | Giá từng sản phẩm | Giá mẫu tầm trung, đánh dấu placeholder |
-| 2 | Giờ mở cửa | Placeholder "Đang cập nhật" |
-| 3 | Link Shopee | Ẩn nút hoặc để `#` có đánh dấu TODO |
+| 2 | ~~Giờ mở cửa~~ | Đã có: 9:00 – 22:00 (2026-12-30) |
+| 3 | ~~Link Shopee~~ | Không cần: bỏ Shopee khỏi website (2026-12-30) |
 | 4 | Số đo bảng size | Bảng mẫu, đánh dấu cần xác nhận |
 | 5 | Nội dung đánh giá cụ thể của khách | Chỉ dùng số liệu có thật (4,6★ / 99 đánh giá) và các ý khách khen trong phiếu; **không bịa trích dẫn có tên người** |
 | 6 | Logo & ảnh thật | Tải từ 2 thư mục Drive ở mục 2; trong lúc chưa có dùng `public/images/temp-logo.png` |
@@ -251,3 +255,17 @@ Demo chỉ được coi là xong (để chọn "Xong - chờ sale gửi") khi:
 | 2026-12-29 | Dev | Bổ sung BST **"Xuân Thì 27 – Tết Đinh Mùi"** và tên mẫu (Bà ba Duyên Ý, Hạ Miên, Nguyệt Cầm, Túc Ngọc, Áo dài Uyển Điệp, Áo dài Xuân Sơn) theo chữ in trên ảnh tư liệu Drive; Mộc Chi, Xuân Cát, Xuân Ý, Kiều Viên giữ đúng nhóm của phiếu. Mẫu BST Lady Grace chưa có tên → dùng tên mô tả, đánh dấu chờ sale xác nhận. |
 | 2026-12-29 | Dev | Thêm route `/bo-suu-tap` (danh sách BST) làm đích cho mục menu "Bộ sưu tập". |
 | 2026-12-29 | Dev | Chốt bảng màu đề xuất (3.5.1) và hệ style theo vùng (3.5.2); bảng size mở dạng drawer; nút thêm vào giỏ dính đáy trên mobile. Hồng cần chỉnh lại theo ảnh BST khi sale xác nhận. |
+| 2026-12-30 | Dev | F-01/F-02: trang chi tiết sản phẩm làm lại bố cục theo mẫu mới; thêm nút "Mua ngay" (thêm vào giỏ → `/thanh-toan`). |
+| 2026-12-30 | Dev | F-01: bỏ nhóm "Bộ sưu tập" và "Khoảng giá" khỏi cột bộ lọc `/san-pham` theo yêu cầu. Lọc BST vẫn dùng được qua link từ trang BST (có nhãn bỏ lọc); bỏ hẳn lọc giá (tham số `gia`). |
+| 2026-12-30 | Dev | Khối USP/social proof trang chủ làm lại bố cục theo mẫu mới: chữ + nút bên trái, chữ "GOLA" cỡ rất lớn làm nền trang trí, cụm 3 ảnh lookbook chồng lớp bên phải. Nội dung vẫn chỉ gồm số liệu thật và 4 ý khách khen. |
+| 2026-12-30 | Dev | Section "Về GOLA" (`/#ve-gola`) làm lại bố cục theo mẫu thiết kế mới: chữ + ô chọn danh mục "Xem ngay" + thẻ số liệu (335.000 người theo dõi, 4,6★/99 đánh giá) + lời mời theo dõi Instagram bên trái; ảnh người mẫu trước vòng tròn bên phải. Ảnh tròn nhỏ là ảnh thiết kế GOLA, không phải ảnh khách hàng. |
+| 2026-12-30 | Dev | F-07: khôi phục thư viện "BST mùa lễ hội" (Lady Grace) trên `/lookbook` (huỷ thay đổi ẩn section bên dưới); link "Xem trọn Lookbook" từ trang BST lại trỏ tới section của BST đó. |
+| 2026-12-30 | Dev | F-07: thư viện BST trên `/lookbook` rút gọn còn 5 look, có nút "Xem thêm"/"Thu gọn". |
+| 2026-12-30 | Dev | F-07: video trên `/lookbook` có xem trước ~5 giây (không tiếng) khi rê chuột vào. |
+| 2026-12-30 | Dev | F-05: cập nhật giờ mở cửa **9:00 – 22:00** theo yêu cầu (bỏ placeholder); bỏ mục "Gian hàng Shopee" khỏi trang `/cua-hang` và footer. |
+| 2026-12-30 | Dev | F-07: bỏ section thư viện ảnh "BST mùa lễ hội" (Lady Grace – The Festival Season) trên `/lookbook` theo yêu cầu; link "Xem trọn Lookbook" từ trang BST đó trỏ về đầu `/lookbook`. |
+| 2026-12-30 | Dev | Hero trang chủ: 2 ảnh polaroid hai bên nổi bồng bềnh nhẹ (nhấp nhô + lắc, nhịp lệch nhau); tắt khi `prefers-reduced-motion`. |
+| 2026-12-30 | Dev | F-07: thêm Runway đầu trang `/lookbook` (sân khấu look kéo/vuốt + sidebar Shop the look đồng bộ). Giữ header chung, nền hồng phấn thương hiệu; không có nút yêu thích; ảnh dùng ảnh thật (chưa có ảnh tách nền). |
+| 2026-12-30 | Dev | Bỏ trang riêng `/gioi-thieu`; nội dung chuyển thành section "Về GOLA" (`/#ve-gola`) trên trang chủ, ngay dưới Sản phẩm mới. Menu/footer "Về GOLA" trỏ tới `/#ve-gola`. |
+| 2026-12-30 | Dev | F-01 bổ sung lọc theo size, màu, khoảng giá và phân trang; bố cục catalogue có cột bộ lọc bên trái (theo yêu cầu thiết kế mới). |
+| 2026-12-30 | Dev | Khối 4 danh mục trang chủ đổi từ Bento Grid sang carousel ghim theo cuộn (3.5.2), theo yêu cầu thiết kế mới. Giữ đúng 4 danh mục, không thêm phần tử. |

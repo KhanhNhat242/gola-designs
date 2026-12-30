@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import Icon from '@/components/ui/Icon'
 import Lightbox, { type LightboxSlide } from '@/components/ui/Lightbox'
 import { noWidow } from '@/lib/format'
@@ -70,12 +70,18 @@ interface LookbookGalleryProps {
   items: LookbookItem[]
   /** Tên mẫu theo slug (truyền từ server để không kéo cả data sản phẩm xuống client) */
   productNames: Record<string, string>
+  /** Chỉ hiện N look đầu, còn lại mở bằng nút "Xem thêm" (bỏ trống = hiện hết) */
+  initialCount?: number
 }
 
 /** F-07: lưới editorial + lightbox (Esc, trái/phải). */
-export default function LookbookGallery({ items, productNames }: LookbookGalleryProps) {
+export default function LookbookGallery({ items, productNames, initialCount }: LookbookGalleryProps) {
   const [index, setIndex] = useState<number | null>(null)
+  const [expanded, setExpanded] = useState(false)
+  const listId = useId()
   const cells = useMemo(() => layout(items), [items])
+  const collapsible = initialCount !== undefined && cells.length > initialCount
+  const shown = collapsible && !expanded ? cells.slice(0, initialCount) : cells
 
   const slides: LightboxSlide[] = cells.map(({ item }) => ({
     src: item.src,
@@ -85,8 +91,8 @@ export default function LookbookGallery({ items, productNames }: LookbookGallery
 
   return (
     <>
-      <ul className="grid grid-flow-dense grid-cols-2 gap-x-3.5 gap-y-8 md:grid-cols-12 md:gap-x-6 md:gap-y-12 lg:gap-x-7 lg:gap-y-14">
-        {cells.map(({ item, span, offset }, i) => {
+      <ul id={listId} className="grid grid-flow-dense grid-cols-2 gap-x-3.5 gap-y-8 md:grid-cols-12 md:gap-x-6 md:gap-y-12 lg:gap-x-7 lg:gap-y-14">
+        {shown.map(({ item, span, offset }, i) => {
           const name = item.productSlug ? productNames[item.productSlug] : undefined
           return (
             <li
@@ -137,6 +143,24 @@ export default function LookbookGallery({ items, productNames }: LookbookGallery
           )
         })}
       </ul>
+      {collapsible && (
+        <div className="mt-10 flex justify-center md:mt-14">
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-controls={listId}
+            onClick={(e) => {
+              const btn = e.currentTarget
+              setExpanded((v) => !v)
+              // Thu gọn: lưới ngắn lại → kéo nút về giữa màn hình để khách không bị "rơi" xuống section dưới
+              if (expanded) requestAnimationFrame(() => btn.scrollIntoView({ block: 'center' }))
+            }}
+            className="btn btn-outline"
+          >
+            {expanded ? 'Thu gọn' : `Xem thêm ${cells.length - (initialCount ?? 0)} look`}
+          </button>
+        </div>
+      )}
       <Lightbox slides={slides} index={index} onChange={setIndex} />
     </>
   )

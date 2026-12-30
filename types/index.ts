@@ -20,10 +20,7 @@ export interface StoreInfo {
   coordinates: { lat: number; lng: number }
   followers: string
   rating: { score: string; count: number }
-  /** PLACEHOLDER: phiếu không có giờ mở cửa */
   openingHours: { value: string; isPlaceholder: boolean }
-  /** PLACEHOLDER: phiếu không có link Shopee */
-  shopee: { url: string | null; isPlaceholder: boolean }
 }
 
 export interface Category {
@@ -34,16 +31,19 @@ export interface Category {
   image: string
 }
 
-/** Kích thước ô Bento trên trang chủ */
-export type BentoSize = 'feature' | 'wide' | 'standard'
-
-export interface HomeBentoTile {
+/** Một slide trong carousel danh mục trang chủ */
+export interface HomeCategorySlide {
   slug: CategorySlug
-  size: BentoSize
   /** Nhãn mùa vụ nhỏ, ví dụ "Mùa Tết" */
   badge?: string
-  /** object-position cho ảnh khi bị cắt theo ô */
+  /** object-position cho ảnh khi bị cắt theo khung */
   focus?: string
+}
+
+export interface ImageAsset {
+  src: string
+  width: number
+  height: number
 }
 
 export interface Collection {
@@ -53,6 +53,12 @@ export interface Collection {
   description: string
   cover: string
   poster: string
+  /** Ảnh hero trang chủ: banner ngang (desktop, người mẫu ở giữa) + ảnh dọc (mobile) */
+  banner?: {
+    alt: string
+    desktop: ImageAsset
+    mobile: ImageAsset
+  }
   /** BST nằm trong phiếu (true) hay bổ sung từ ảnh tư liệu (false) */
   fromTicket: boolean
 }

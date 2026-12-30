@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import AboutSection from '@/components/home/AboutSection'
 import FeaturedCategories from '@/components/home/FeaturedCategories'
 import HomeHero from '@/components/home/HomeHero'
 import LookbookTeaser from '@/components/home/LookbookTeaser'
@@ -18,11 +19,12 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <FeaturedCategories />
       <NewArrivals />
+      <AboutSection />
+      <FeaturedCategories />
       <TetSection />
       <UspSection />
-      <LookbookTeaser />
+      {/* <LookbookTeaser /> */}
       <NewsletterSection />
     </>
   )

@@ -10,6 +10,11 @@ export const collections: Collection[] = [
       'Những chiếc đầm trễ vai, ren trắng và lụa đen mềm mại cho mùa lễ hội — nữ tính, thanh lịch mà vẫn dễ mặc hằng ngày.',
     cover: '/images/products/dam-tre-vai-do-ruou-vang/01.jpg',
     poster: '/images/lookbook/lady-grace-poster.jpg',
+    banner: {
+      alt: 'Người mẫu mặc đầm trễ vai đỏ rượu vang BST Lady Grace đứng trước tường hồng phấn',
+      desktop: { src: '/images/hero/lady-grace-banner.png', width: 1916, height: 821 },
+      mobile: { src: '/images/products/dam-tre-vai-do-ruou-vang/01.jpg', width: 1638, height: 2048 },
+    },
     fromTicket: true,
   },
   {

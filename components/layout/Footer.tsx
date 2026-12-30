@@ -70,15 +70,6 @@ export default function Footer() {
               <li>
                 <span>Giờ mở cửa: {store.openingHours.value}</span>
               </li>
-              <li>
-                {store.shopee.url ? (
-                  <a href={store.shopee.url} target="_blank" rel="noopener noreferrer" className="link-underline">
-                    Gian hàng Shopee
-                  </a>
-                ) : (
-                  <span>Gian hàng Shopee: đang cập nhật</span>
-                )}
-              </li>
             </ul>
           </div>
 

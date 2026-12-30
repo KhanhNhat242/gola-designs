@@ -2,7 +2,8 @@
 
 import { App } from 'antd'
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import Icon from '@/components/ui/Icon'
 import { cartStore } from '@/lib/cart-store'
 import type { ProductColor, Size } from '@/types'
@@ -16,14 +17,17 @@ interface ProductPurchaseProps {
   /** Size hết hàng (chỉ khi có dữ liệu tồn kho thật) */
   soldOutSizes?: Size[]
   colors: ProductColor[]
+  /** Khối mô tả chèn giữa phần chọn size và nút mua (theo bố cục trang chi tiết) */
+  description?: ReactNode
 }
 
 /**
  * F-01/F-02 · Conversion-Optimized: chọn màu, size, số lượng và thêm vào giỏ.
  * Mobile: thanh "Thêm vào giỏ" dính đáy khi nút chính đã cuộn khỏi màn hình.
  */
-export default function ProductPurchase({ slug, name, priceLabel, sizes, soldOutSizes = [], colors }: ProductPurchaseProps) {
+export default function ProductPurchase({ slug, name, priceLabel, sizes, soldOutSizes = [], colors, description }: ProductPurchaseProps) {
   const { message } = App.useApp()
+  const router = useRouter()
   const [color, setColor] = useState(colors[0]?.name ?? '')
   const [size, setSize] = useState<Size | null>(null)
   const [qty, setQty] = useState(1)
@@ -70,14 +74,25 @@ export default function ProductPurchase({ slug, name, priceLabel, sizes, soldOut
     return () => window.clearTimeout(t)
   }, [added])
 
-  function add() {
+  /** Thêm vào giỏ; trả về false nếu chưa chọn size */
+  function addToCart(): boolean {
     if (!size) {
       setSizeError(true)
       sizeGroup.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
       sizeGroup.current?.querySelector<HTMLInputElement>('input:not(:disabled)')?.focus({ preventScroll: true })
-      return
+      return false
     }
     cartStore.add({ slug, size, color, quantity: qty })
+    return true
+  }
+
+  // "Mua ngay": thêm vào giỏ rồi sang thẳng trang thanh toán (F-02)
+  function buyNow() {
+    if (addToCart()) router.push('/thanh-toan')
+  }
+
+  function add() {
+    if (!addToCart()) return
     setAdded(true)
     message.success({
       content: (
@@ -141,7 +156,7 @@ export default function ProductPurchase({ slug, name, priceLabel, sizes, soldOut
                   className="peer sr-only"
                 />
                 <span
-                  className={`flex h-12 flex-col items-center justify-center rounded-[2px] border bg-white text-sm transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.97] peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ink peer-focus-visible:ring-offset-2 ${
+                  className={`flex h-12 flex-col items-center justify-center rounded-xl border bg-white text-sm transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.97] peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ink peer-focus-visible:ring-offset-2 ${
                     out ? 'border-line text-muted line-through' : sizeError ? 'border-danger' : 'border-field hover:border-ink'
                   }`}
                 >
@@ -164,20 +179,29 @@ export default function ProductPurchase({ slug, name, priceLabel, sizes, soldOut
         )}
       </fieldset>
 
-      <div className="flex gap-3">
-        <div className="flex h-13 items-center rounded-[2px] border border-field bg-white" role="group" aria-label="Số lượng">
-          <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Giảm số lượng" className="inline-flex size-12 items-center justify-center text-muted hover:text-ink disabled:opacity-40" disabled={qty <= 1}>
-            <Icon name="minus" size={16} />
+      {description}
+
+      <div className="flex items-center justify-between gap-4">
+        <span className="text-xs font-medium uppercase tracking-[0.16em]">Số lượng</span>
+        <div className="flex h-11 items-center rounded-full border border-field bg-white" role="group" aria-label="Số lượng">
+          <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Giảm số lượng" className="inline-flex size-11 items-center justify-center text-muted hover:text-ink disabled:opacity-40" disabled={qty <= 1}>
+            <Icon name="minus" size={15} />
           </button>
-          <span className="w-8 text-center text-sm tabular-nums" aria-live="polite">
+          <span className="w-7 text-center text-sm tabular-nums" aria-live="polite">
             {qty}
           </span>
-          <button type="button" onClick={() => setQty((q) => Math.min(99, q + 1))} aria-label="Tăng số lượng" className="inline-flex size-12 items-center justify-center text-muted hover:text-ink">
-            <Icon name="plus" size={16} />
+          <button type="button" onClick={() => setQty((q) => Math.min(99, q + 1))} aria-label="Tăng số lượng" className="inline-flex size-11 items-center justify-center text-muted hover:text-ink">
+            <Icon name="plus" size={15} />
           </button>
         </div>
-        <button ref={mainButton} type="button" onClick={add} className="btn btn-primary h-13 flex-1" aria-live="polite">
-          <Icon name={added ? 'check' : 'bag'} size={18} />
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <button type="button" onClick={buyNow} className="btn btn-primary h-13 rounded-xl">
+          Mua ngay
+        </button>
+        <button ref={mainButton} type="button" onClick={add} className="btn btn-outline h-13 rounded-xl bg-white" aria-live="polite">
+          <Icon name={added ? 'check' : 'bag'} size={17} />
           {addLabel}
         </button>
       </div>

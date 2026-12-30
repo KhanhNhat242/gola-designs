@@ -1,7 +1,11 @@
 import type { Metadata } from 'next'
 import Icon, { SocialIcon } from '@/components/ui/Icon'
-import PageHeader from '@/components/ui/PageHeader'
+import FeatureBanner from '@/components/ui/FeatureBanner'
+import { getProduct } from '@/data/products'
 import { store } from '@/data/store'
+
+/** Ảnh banner: người mẫu ngồi, thấy rõ mặt */
+const bannerProduct = getProduct('set-ao-corset-hoa-xanh-chan-vay-kem')
 
 export const metadata: Metadata = {
   title: 'Cửa hàng',
@@ -13,16 +17,17 @@ export default function StorePage() {
     { label: 'Địa chỉ', value: store.address, href: store.googleMaps, external: true },
     { label: 'Hotline / Zalo', value: store.phoneDisplay, href: store.phoneHref },
     { label: 'Giờ mở cửa', value: store.openingHours.value },
-    { label: 'Gian hàng Shopee', value: store.shopee.url ? 'Xem gian hàng' : 'Đang cập nhật', href: store.shopee.url ?? undefined, external: true },
   ]
 
   return (
     <>
-      <PageHeader
+      <FeatureBanner
+        tags={['Thử đồ tại chỗ', 'TP.HCM', 'Tư vấn chọn size']}
         title="Cửa hàng"
-        description="Ghé cửa hàng để thử trực tiếp chất vải mịn mát và chọn size vừa vặn — nhân viên GOLA luôn sẵn lòng tư vấn."
+        titleLine2="GOLA"
+        subtitle={store.address}
         crumbs={[{ label: 'Cửa hàng' }]}
-        image={{ src: '/images/products/dam-cape-kem-xep-ly/02.jpg', alt: 'Người mẫu mặc đầm cape kem ngồi bên ghế sắt', position: 'object-[center_30%]' }}
+        image={{ src: bannerProduct?.images[0] ?? '', alt: bannerProduct?.imageAlt ?? '', position: 'object-[center_20%]' }}
       />
 
       <section className="bg-cream py-15 lg:py-24" aria-label="Thông tin cửa hàng và bản đồ">

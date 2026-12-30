@@ -1,4 +1,4 @@
-import type { Category, CategorySlug, HomeBentoTile } from '@/types'
+import type { Category, CategorySlug, HomeCategorySlide } from '@/types'
 
 export const categories: Category[] = [
   {
@@ -32,15 +32,14 @@ export const categories: Category[] = [
 ]
 
 /**
- * Bento 4 danh mục trên trang chủ (REQUIREMENTS 3.5.2): thứ tự + kích thước ô.
- * Gần Tết: Set Tết & Áo dài cách tân là ô lớn — sau Tết chỉ cần đổi mảng này, không sửa layout.
- * Cần đúng 1 ô `feature`, 1 ô `wide`, 2 ô `standard`.
+ * Carousel 4 danh mục trên trang chủ (REQUIREMENTS 3.5.2): thứ tự slide theo mảng này.
+ * Gần Tết: Set Tết & Áo dài cách tân đứng đầu — sau Tết chỉ cần đổi thứ tự, không sửa layout.
  */
-export const homeBento: HomeBentoTile[] = [
-  { slug: 'set-tet', size: 'feature', badge: 'Mùa Tết', focus: 'center 22%' },
-  { slug: 'ao-dai-cach-tan', size: 'wide', badge: 'Xuân Thì 27', focus: 'center 12%' },
-  { slug: 'dam-vay', size: 'standard', focus: 'center 20%' },
-  { slug: 'ao-kieu-set-do', size: 'standard', focus: 'center 20%' },
+export const homeCategorySlides: HomeCategorySlide[] = [
+  { slug: 'set-tet', badge: 'Mùa Tết', focus: 'center 22%' },
+  { slug: 'ao-dai-cach-tan', badge: 'Xuân Thì 27', focus: 'center 12%' },
+  { slug: 'dam-vay', focus: 'center 20%' },
+  { slug: 'ao-kieu-set-do', focus: 'center 20%' },
 ]
 
 export function getCategory(slug: string): Category | undefined {

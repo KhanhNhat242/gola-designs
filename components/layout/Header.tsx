@@ -3,7 +3,7 @@
 import { Drawer } from 'antd'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useCart } from '@/components/cart/useCart'
 import Icon, { SocialIcon } from '@/components/ui/Icon'
 import { categories } from '@/data/categories'
@@ -39,6 +39,47 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   // Drawer antd chỉ mount sau lần mở đầu (tránh giá trị thời gian lúc prerender)
   const [drawerMounted, setDrawerMounted] = useState(false)
+  // Dropdown "Sản phẩm" vừa được bấm chọn → ẩn cho tới khi chuột rời khỏi vùng menu
+  const [menuDismissed, setMenuDismissed] = useState(false)
+
+  // Trong suốt khi đang nằm trên phần tử [data-header-overlay] (hero trang chủ).
+  // Trước khi observer báo (hoặc khi vừa đổi route) đoán theo route để khỏi nháy.
+  const [hit, setHit] = useState({ path: pathname, on: pathname === '/' })
+  const overlay = hit.path === pathname ? hit.on : pathname === '/'
+
+  // Đã rời đầu trang chưa — trên hero, khi cuộn thì nền mờ hiện ra để chữ menu không chìm vào ảnh
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    let raf = 0
+    const onScroll = () => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        setScrolled(window.scrollY > 8)
+      })
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+  const headerState = !overlay ? 'solid' : scrolled ? 'float' : 'top'
+
+  useEffect(() => {
+    const target = document.querySelector('[data-header-overlay]')
+    if (!target) return
+    const root = getComputedStyle(document.documentElement)
+    // --header-h tính bằng rem (font-size gốc thay đổi trên màn ≥1920px)
+    const headerH = parseFloat(root.getPropertyValue('--header-h')) * parseFloat(root.fontSize) || 80
+    const io = new IntersectionObserver(([entry]) => setHit({ path: pathname, on: entry.isIntersecting }), {
+      // Chỉ tính phần hero còn nằm dưới header
+      rootMargin: `-${Math.round(headerH)}px 0px 0px 0px`,
+    })
+    io.observe(target)
+    return () => io.disconnect()
+  }, [pathname])
 
   const [left, right] = [mainNav.slice(0, 3), mainNav.slice(3)]
 
@@ -56,7 +97,22 @@ export default function Header() {
   )
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-cream/95 backdrop-blur-md supports-backdrop-filter:bg-cream/85">
+    <header data-state={headerState} className="group/header sticky top-0 z-50">
+      {/* solid: đã qua hero — nền kem đặc + viền */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 border-b border-line bg-cream/95 opacity-0 backdrop-blur-md transition-opacity duration-500 ease-(--ease-soft) supports-backdrop-filter:bg-cream/85 group-data-[state=solid]/header:opacity-100 motion-reduce:transition-none"
+      />
+      {/* float: đang cuộn trong hero — kem mờ + blur, vẫn thấy hero phía sau */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-cream/60 opacity-0 backdrop-blur-md transition-opacity duration-500 ease-(--ease-soft) group-data-[state=float]/header:opacity-100 motion-reduce:transition-none"
+      />
+      {/* top: đầu trang — hoà vào hero, chỉ một lớp kem mờ dần để chữ đủ tương phản */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-linear-to-b from-cream/70 to-transparent opacity-0 transition-opacity duration-500 ease-(--ease-soft) group-data-[state=top]/header:opacity-100 motion-reduce:transition-none"
+      />
       <div className="container-page grid h-(--header-h) grid-cols-[1fr_auto_1fr] items-center gap-4">
         {/* Trái */}
         <div className="flex items-center">
@@ -74,12 +130,30 @@ export default function Header() {
           </button>
           <nav aria-label="Menu chính" className="hidden items-center gap-9 lg:flex">
             {/* Sản phẩm + dropdown danh mục */}
-            <div className="group relative">
+            <div
+              className="group relative"
+              onMouseLeave={() => setMenuDismissed(false)}
+              onFocus={() => setMenuDismissed(false)}
+              onClick={(e) => {
+                // Bấm một link trong dropdown → đóng ngay (bỏ focus, tạm tắt hover tới khi chuột rời đi)
+                if (!(e.target as HTMLElement).closest('a')) return
+                setMenuDismissed(true)
+                if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+              }}
+            >
               <div className="flex items-center gap-1">
                 {navLink(left[0])}
-                <Icon name="chevronDown" size={14} className="text-muted transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180" />
+                <Icon
+                  name="chevronDown"
+                  size={14}
+                  className={`text-muted transition-transform duration-300 ${menuDismissed ? '' : 'group-hover:rotate-180 group-focus-within:rotate-180'}`}
+                />
               </div>
-              <div className="invisible absolute left-0 top-full z-10 pt-6 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div
+                className={`invisible absolute left-0 top-full z-10 pt-6 opacity-0 transition-all duration-300 ${
+                  menuDismissed ? '' : 'group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100'
+                }`}
+              >
                 <div className="w-[34rem] border border-line bg-white p-7 shadow-[0_20px_50px_-30px_rgba(17,17,17,0.35)]">
                   <div className="grid grid-cols-2 gap-8">
                     <div>
@@ -144,7 +218,12 @@ export default function Header() {
         size="min(88vw, 380px)"
         closeIcon={<Icon name="close" size={22} />}
         title={<Logo className="h-6 w-auto" />}
-        styles={{ body: { padding: 0 }, header: { borderBottom: '1px solid var(--color-line)' } }}
+        styles={{
+          // Kín đúng chiều cao màn hình thật trên mobile (dvh co giãn theo thanh địa chỉ)
+          wrapper: { height: '100dvh' },
+          body: { padding: 0, overscrollBehavior: 'contain' },
+          header: { borderBottom: '1px solid var(--color-line)' },
+        }}
       >
         <nav aria-label="Menu di động" className="flex h-full flex-col">
           <ul className="border-b border-line px-6 py-4">

@@ -11,7 +11,7 @@ export default function SortSelect({ query }: { query: CatalogQuery }) {
   const [pending, startTransition] = useTransition()
 
   return (
-    <label className="relative inline-flex items-center gap-2 text-sm">
+    <label className="relative inline-flex min-w-0 items-center gap-2 text-sm">
       <span className="hidden text-muted sm:inline">Sắp xếp:</span>
       <span className="sr-only sm:hidden">Sắp xếp</span>
       <select
@@ -19,10 +19,10 @@ export default function SortSelect({ query }: { query: CatalogQuery }) {
         disabled={pending}
         onChange={(e) =>
           startTransition(() => {
-            router.replace(buildCatalogHref({ ...query, sort: e.target.value as SortValue }), { scroll: false })
+            router.replace(buildCatalogHref({ ...query, sort: e.target.value as SortValue, page: 1 }), { scroll: false })
           })
         }
-        className="h-10 cursor-pointer appearance-none rounded-[2px] border border-field bg-white pl-3.5 pr-9 text-sm text-ink transition-colors hover:border-ink focus:border-ink focus:outline-none disabled:opacity-60"
+        className="h-10 w-full min-w-0 cursor-pointer appearance-none truncate rounded-[2px] border border-field bg-white pl-3.5 pr-9 text-sm text-ink transition-colors hover:border-ink focus:border-ink focus:outline-none disabled:opacity-60"
       >
         {SORT_OPTIONS.map((o) => (
           <option key={o.value} value={o.value}>

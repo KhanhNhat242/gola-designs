@@ -47,7 +47,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="vi" className={`${beVietnam.variable} ${cormorant.variable} h-full antialiased`}>
+    // data-scroll-behavior: để Next tắt scroll-behavior smooth (globals.css) khi chuyển route → trang mới mở ở đầu trang
+    <html lang="vi" data-scroll-behavior="smooth" className={`${beVietnam.variable} ${cormorant.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <AntdProvider>
           <Header />

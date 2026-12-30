@@ -21,10 +21,23 @@ export const store: StoreInfo = {
   coordinates: { lat: LAT, lng: LNG },
   followers: '335.000',
   rating: { score: '4,6', count: 99 },
-  // PLACEHOLDER: cần sale xác nhận giờ mở cửa
-  openingHours: { value: 'Đang cập nhật', isPlaceholder: true },
-  // PLACEHOLDER: TODO(F-05): bổ sung link Shopee khi sale gửi
-  shopee: { url: null, isPlaceholder: true },
+  // Đã xác nhận 2026-12-30 (REQUIREMENTS F-05)
+  openingHours: { value: '9:00 – 22:00', isPlaceholder: false },
+}
+
+/** Section "Về GOLA" trên trang chủ (REQUIREMENTS 3.4): câu chuyện thương hiệu + 3 trụ cột */
+export const brandStory = {
+  title: 'Mềm mại, nữ tính cho từng ngày',
+  intro:
+    'GOLA Designs là thương hiệu thời trang nữ tự thiết kế tại TP.HCM, dành cho những cô gái trẻ yêu phong cách nhẹ nhàng, thanh lịch và dễ mặc hằng ngày — từ giảng đường, văn phòng đến những dịp lễ Tết.',
+  eyebrow: 'Về GOLA · Thương hiệu tự thiết kế',
+  portrait: { src: '/images/products/dam-ren-trang-duoi-ca/01.jpg', alt: 'Người mẫu mặc đầm ren trắng dáng dài của GOLA' },
+  /** Ảnh tròn nhỏ cạnh số liệu: ảnh thiết kế GOLA (trang trí), KHÔNG phải ảnh khách hàng */
+  thumbs: [
+    '/images/products/dam-tre-vai-do-ruou-vang/01.jpg',
+    '/images/products/ao-dai-xuan-cat/01.jpg',
+    '/images/products/dam-lua-den-dang-dai/01.jpg',
+  ],
 }
 
 /** Các ý khách khen có trong phiếu (mục 3.4) — chỉ diễn đạt lại, không gắn tên người. */

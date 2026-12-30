@@ -25,6 +25,7 @@ const paths = {
   needle: 'M18.5 3.5 6 16l-2.5 4.5L8 18 20.5 5.5a1.4 1.4 0 0 0-2-2ZM15 7l2 2',
   mail: 'M3.5 6.5h17v11h-17v-11Zm0 0 8.5 7 8.5-7',
   expand: 'M4 9V4h5M20 9V4h-5M4 15v5h5m11-5v5h-5',
+  filter: 'M4 7h10m4 0h2M4 17h2m4 0h10M14 5v4m-4 6v4',
 } as const
 
 export type IconName = keyof typeof paths

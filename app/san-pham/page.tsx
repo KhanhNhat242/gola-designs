@@ -1,8 +1,18 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import CatalogView, { CatalogSkeleton } from '@/components/product/CatalogView'
-import PageHeader from '@/components/ui/PageHeader'
+import PageBanner from '@/components/ui/PageBanner'
+import { getProduct } from '@/data/products'
+import { store } from '@/data/store'
 import { parseCatalogQuery } from '@/lib/catalog'
+
+/** Ảnh banner lấy từ ảnh đầu của 2 sản phẩm: trái cận nửa người, phải toàn thân */
+const BANNER_SLUGS = { left: 'dam-tre-vai-do-ruou-vang', right: 'dam-den-tre-vai-dang-xoe' } as const
+
+function bannerImage(slug: string) {
+  const product = getProduct(slug)
+  return { src: product?.images[0] ?? '', alt: product?.imageAlt ?? '' }
+}
 
 export const metadata: Metadata = {
   title: 'Sản phẩm',
@@ -18,11 +28,14 @@ async function Catalog({ searchParams }: { searchParams: PageProps<'/san-pham'>[
 export default function ProductsPage({ searchParams }: PageProps<'/san-pham'>) {
   return (
     <>
-      <PageHeader
-        title="Tất cả sản phẩm"
-        description="Thiết kế mềm mại, nữ tính cho những khoảnh khắc thường ngày — chọn theo danh mục hoặc bộ sưu tập."
+      <PageBanner
+        title="Sản phẩm"
+        tagline={store.tagline}
         crumbs={[{ label: 'Sản phẩm' }]}
-        image={{ src: '/images/lookbook/lady-grace-nhom-1.jpg', alt: 'Các mẫu đầm của BST Lady Grace', position: 'object-[center_30%]' }}
+        images={{
+          left: bannerImage(BANNER_SLUGS.left),
+          right: bannerImage(BANNER_SLUGS.right),
+        }}
       />
       {/* searchParams là dữ liệu URL → đặt sau Suspense (cacheComponents) */}
       <Suspense fallback={<CatalogSkeleton />}>
